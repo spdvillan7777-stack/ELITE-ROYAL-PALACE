@@ -1,0 +1,52 @@
+*{box-sizing:border-box}body{margin:0;background:#100e10;color:#f5ebd5;font-family:Arial,sans-serif}header{padding:14px 5%;display:flex;align-items:center;gap:18px;border-bottom:1px solid #74572f}header strong{font: bold 27px Georgia;color:#e7bc69}header span,.hint{font-size:13px;color:#c6b59c}main{max-width:1500px;margin:auto}.tour{position:relative;background:#201715}#scene{height:clamp(390px,65vh,800px);width:100%;touch-action:none;cursor:grab}canvas{display:block;width:100%;height:100%}.overlay{position:absolute;top:18px;left:4%;pointer-events:none;text-shadow:0 2px 6px #000}.overlay h1{font:clamp(28px,5vw,60px) Georgia;margin:0;color:#ffe1a0}.overlay p{margin:4px 0}.controls{position:absolute;bottom:12px;left:3%;right:3%;display:flex;gap:6px;flex-wrap:wrap}button{background:#d4a755;color:#20150a;border:0;border-radius:7px;padding:10px 15px;font-weight:bold;cursor:pointer}.controls button{background:#1d1514df;color:#ffe1a0;border:1px solid #a27a3c}.hint,.panel{margin:16px 4%}.panel{padding:20px;background:#211b1b;border:1px solid #614c31;border-radius:12px}h2,h3{font-family:Georgia;color:#f0c77e}form,.menu{display:flex;gap:12px;flex-wrap:wrap;align-items:end}label{display:grid;gap:5px;font-size:14px}input,select{padding:10px;background:#302727;color:white;border:1px solid #80623b;border-radius:6px;max-width:100%}article{padding:14px;border:1px solid #74572f;border-radius:10px;flex:1;min-width:155px}#scene:fullscreen{height:100vh;background:#100e10}@media(max-width:600px){header span{font-size:10px}.panel{padding:14px}.controls button{padding:8px}form label{flex:1 1 130px}}
+
+.green{color:#36df85}.red{color:#ff6262}.tableMap{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}.available{background:#17683b;color:white;border:1px solid #36df85}.occupied{background:#822a32;color:white;border:1px solid #ff6262}.neutral{background:#555;color:white}.tableMap button:disabled{cursor:not-allowed}.viewDish{margin:4px 0;background:#302727;color:#ffe1a0;border:1px solid #a27a3c}#dishViewer{border:1px solid #74572f;padding:12px;margin:12px 0;border-radius:10px}#dishScene{height:320px;width:100%;touch-action:none;cursor:grab}#dishClose{margin-top:8px}.tour:fullscreen{background:#100e10}.tour:fullscreen #scene{height:100vh}
+
+html{scroll-behavior:smooth}.quick{position:sticky;top:0;z-index:10;background:#211b1b;display:flex;gap:16px;padding:12px 4%;flex-wrap:wrap}.quick a,footer a{color:#f0c77e}footer{padding:35px 4%;border-top:1px solid #74572f}footer a{margin-left:20px}.menu{margin-top:15px;align-items:stretch}.menu article{flex:1 1 210px;max-width:340px}.menu article[hidden]{display:none}section[id],footer{scroll-margin-top:65px}#dishViewer{scroll-margin-top:70px}
+
+.lift-label{align-self:center;color:#ffe1a0;font-size:12px;font-weight:bold;letter-spacing:1px;padding:0 6px}.controls button.floor-number{width:42px;height:42px;padding:0;border-radius:50%;font-size:18px;background:#d4a755;color:#20150a;border:2px solid #fff0c4;box-shadow:0 0 12px #e7bc69}
+#roofOpen,#roofClose{background:#245b68;color:#e8fbff;border-color:#6bd5e7}
+
+/* Play Station: a separate, playful neon arcade zone */
+.playstation-panel{background:radial-gradient(circle at 15% 10%,#3a1454,#151327 55%,#10101c);border:2px solid #a63cff;box-shadow:0 0 24px #7b2cff55;overflow:hidden}
+.playstation-heading{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}.playstation-heading h2{font:900 clamp(30px,5vw,54px) Arial,sans-serif;letter-spacing:3px;color:#fff;text-shadow:0 0 8px #ff39d4,0 0 20px #8b4dff;margin:4px 0}.arcade-kicker{color:#50f4ff;font-weight:bold;letter-spacing:3px}.neon-badge{background:#ff3ac8;color:#160d20;border-radius:30px;padding:13px 20px;font-weight:900;box-shadow:0 0 18px #ff3ac8}.arcade-games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}.arcade-card{background:linear-gradient(145deg,#29204a,#17172b);border:1px solid #5e52d9;border-radius:16px;padding:16px;box-shadow:0 0 14px #503b9c55}.arcade-card h3{color:#65f5ff}.arcade-card button{margin:4px;background:#ff3ac8;color:#160d20}.arcade-card button:disabled{opacity:.55;cursor:not-allowed}.arcade-card #tapTarget{background:#42e68a;min-width:105px}.memory-board,.tic-board{display:grid;grid-template-columns:repeat(4,minmax(38px,1fr));gap:6px;margin:12px 0}.memory-board button,.tic-board button{min-height:48px;padding:6px;font-size:20px;background:#312d56;color:#fff;border:1px solid #7168c8}.tic-board{grid-template-columns:repeat(3,1fr);max-width:210px}.tic-board button{height:58px;font-size:25px}.arcade-card strong{display:block;color:#9af7ff;margin:8px 0}
+
+.welcome-sign{display:inline-block;margin-top:12px;padding:8px 15px;border:1px solid #e7bc69;border-radius:6px;background:#20150add;color:#ffe1a0;letter-spacing:2px;font-size:13px;box-shadow:0 0 16px #e7bc6944}.playstation-panel>button{margin-top:18px;background:#ff3ac8;color:#160d20;box-shadow:0 0 16px #ff3ac866}
+
+
+.manager-welcome{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#080606d9;backdrop-filter:blur(7px)}
+.manager-welcome[hidden]{display:none}
+.manager-card{width:min(760px,100%);max-height:88vh;overflow:auto;padding:clamp(20px,4vw,38px);border:1px solid #d4a755;border-radius:18px;background:linear-gradient(145deg,#30221a,#151112);box-shadow:0 18px 70px #000b;color:#f5ebd5;line-height:1.65}
+.manager-card h2{font-size:clamp(25px,4vw,38px);margin:5px 0 18px}
+.manager-card p{margin:10px 0}
+.manager-card .manager-kicker{color:#e7bc69;letter-spacing:2px;font-size:12px;font-weight:bold}
+.manager-card button{margin-top:15px;padding:13px 20px}
+
+.table360-panel{position:fixed;inset:0;z-index:900;display:flex;align-items:flex-start;justify-content:center;padding:18px;pointer-events:none}.table360-panel[hidden]{display:none}.table360-card{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;width:min(760px,100%);padding:16px 20px;border:1px solid #d4a755;border-radius:14px;background:#17100fef;box-shadow:0 10px 40px #0009}.table360-card h2{margin:0 0 5px}.table360-card p{margin:0;color:#e4d3b7;font-size:14px}
+
+/* V24: Royal Palace visual polish */
+body{background:#100e12;color:#f5eee3;line-height:1.55;font-family:'Segoe UI',Arial,sans-serif}
+header{padding:18px 5%;background:linear-gradient(110deg,#21171b,#100e12);gap:14px}
+header strong{letter-spacing:3px;font-size:32px}header span{letter-spacing:2px;color:#e0c79e}
+.quick{background:#181419;gap:8px;border-bottom:1px solid #59432e;box-shadow:0 5px 18px #0005}
+.quick a{padding:7px 14px;border-radius:20px;text-decoration:none;font-size:14px;font-weight:600}
+.quick a:hover{background:#3a2a24;color:#fff1d0}
+.tour{border-bottom:1px solid #765a35;overflow:hidden}
+.overlay{top:22px;left:3%;padding:14px 20px;border-radius:12px;background:linear-gradient(90deg,#171116dc,#17111655);max-width:90%}
+.overlay h1{letter-spacing:1px}.overlay p{color:#fff3df}
+.controls{gap:8px;bottom:12px;padding:12px;border-radius:14px;background:#171217dc;border:1px solid #a17b4b77;backdrop-filter:blur(8px)}
+.controls button{border-radius:20px;padding:9px 13px;font-size:13px;box-shadow:none}
+.controls #enter{background:#e6bc70;color:#25190e;border-color:#ffe1a0}
+.panel{margin:24px 4%;padding:clamp(18px,3vw,32px);background:linear-gradient(135deg,#251e24,#19161b);border:1px solid #594635;border-radius:18px;box-shadow:0 12px 30px #0003}
+h2{font-size:clamp(25px,3vw,36px);margin:0 0 12px;letter-spacing:.3px}h3{margin:8px 0;font-size:21px}
+.panel>p{color:#d8cbb9}.hint{color:#d1c2b0;line-height:1.6}
+form{padding:16px;background:#171419;border:1px solid #493b34;border-radius:14px;gap:14px}
+label{color:#e9d8bd;font-weight:600}input,select{background:#292229;border:1px solid #695542;border-radius:9px;min-height:42px;color:#fff5e5}
+button{border-radius:9px;background:#dfb66d;transition:filter .15s,box-shadow .15s}button:hover{filter:brightness(1.12)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ffe3a4;outline-offset:3px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
+.menu article{max-width:none;min-width:0;background:linear-gradient(145deg,#33272b,#211b20);border:1px solid #66503d;border-radius:14px;padding:18px}
+.menu article small{color:#d2b48b;text-transform:uppercase;letter-spacing:1px;font-size:11px}
+.menu article button{margin:3px 2px 0 0}.tableMap{gap:10px}.tableMap button{min-height:42px}
+footer{background:#181419;color:#d6bd97;letter-spacing:1px}
+.playstation-panel{background:radial-gradient(circle at 10% 15%,#3a1454,#151327 55%,#10101c);border-color:#7751b5}
+@media(max-width:600px){header{padding:12px 4%}header strong{font-size:24px}.quick{gap:2px;padding:8px 3%}.quick a{padding:6px 9px;font-size:12px}.controls{left:2%;right:2%;gap:5px;padding:7px}.controls button{padding:7px 9px;font-size:11px}.controls button.floor-number{width:32px;height:32px;font-size:14px}.overlay{padding:8px 12px}.panel{margin:16px 3%;padding:16px}#scene{min-height:460px}.menu article{min-width:0}}

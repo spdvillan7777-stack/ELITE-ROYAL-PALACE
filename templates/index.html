@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ELITE V17 | Royal Palace Restaurant</title>
+  <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+</head>
+
+<body>
+  <header><strong>♛ ELITE</strong><span>ROYAL PALACE RESTAURANT</span></header>
+  <nav class="quick"><a href="#tour">360° Tour</a><a href="#reserve">Book table</a><a href="#menu">Menu</a><a
+      href="/admin">Admin</a></nav>
+  <main>
+    <section id="tour" class="tour">
+      <div id="scene"></div>
+      <div class="overlay">
+        <h1>Royal Palace</h1>
+        <p>360° Virtual Restaurant Tour</p><strong class="welcome-sign">WELCOME SIR</strong>
+      </div>
+      <div class="controls"><button id="enter">WELCOME SIR · ENTER</button><button id="outside">Entrance</button><button
+          id="overview">Hotel 360° · Outside</button><button id="orbitPause">Pause orbit</button><span
+          class="lift-label">LIFT · FLOOR</span><button id="floor1" class="floor-number"
+          aria-label="Go to floor 1">1</button><button id="floor2" class="floor-number"
+          aria-label="Go to floor 2">2</button><button id="floor3" class="floor-number"
+          aria-label="Go to floor 3">3</button><button id="floor4" class="floor-number"
+          aria-label="Go to floor 4">4</button><button id="floor5" class="floor-number"
+          aria-label="Go to Play Station floor 5">5</button><button id="focusTable">Focus selected table</button><button
+          id="left">↶</button><button id="right">↷</button><button id="zoomIn">+</button><button
+          id="zoomOut">−</button><button id="light">Day / Night</button><button id="summer">Summer</button><button
+          id="winter">Winter</button><button id="monsoon">Monsoon</button><button id="spring">Spring</button><button
+          id="reset">Reset</button><button id="full">Full screen</button></div>
+    </section>
+    <div id="table360Panel" class="table360-panel" hidden role="dialog" aria-modal="true"
+      aria-labelledby="table360Title">
+      <div class="table360-card">
+        <div>
+          <h2 id="table360Title">TABLE 360° VIEW</h2>
+          <p id="table360Info">Drag to look around.</p>
+        </div><button type="button" id="closeTable360">Close 360° view</button>
+      </div>
+    </div>
+    <div id="managerWelcome" class="manager-welcome" hidden role="dialog" aria-modal="true"
+      aria-labelledby="managerTitle">
+      <div class="manager-card">
+        <p class="manager-kicker">ELITE ROYAL PALACE · PERSONAL WELCOME</p>
+        <h2 id="managerTitle">Welcome to our Royal Palace, Sir!</h2>
+        <p>Good day, Sir. I am the restaurant manager. It is my pleasure to introduce our hotel.</p>
+        <p>Our restaurant is designed as a five-floor royal dining and entertainment destination. Floors 1 to 4 are
+          elegant dining areas, with eight reservable tables on each floor. Guests can choose a table, date, time and
+          number of guests through the booking section.</p>
+        <p>Our fifth floor is the Play Station lounge, with console, racing, sports, family, VR and retro arcade
+          categories. It can be reserved as a private experience.</p>
+        <p>Our menu features South Indian favourites, North Indian classics and biryani varieties. Guests can add dishes
+          to the cart, place an order and view the bill. The lift buttons take you directly to each floor. You can also
+          explore the exterior and city view, rotate the scene and switch day or night and seasons.</p>
+        <p>That is a short introduction to our hotel, Sir. Please enjoy your visit. You may now explore the restaurant
+          at your own pace using the floor buttons and 360° view controls.</p>
+        <button type="button" id="startSelfTour">Thank you · Start exploring</button>
+      </div>
+    </div>
+    <p class="hint">Click WELCOME SIR · ENTER to open the doors and enter. The manager will introduce the hotel; then
+      explore with the 360° controls and floor buttons. · Drag to look around · Enter the glass lift; doors slide open
+      and close automatically · Choose floor number 1–5 · Floors 1–4 have dining tables; floor 5 is PLAY STATION ·
+      Scroll or use + / − to zoom</p>
+    <section id="reserve" class="panel">
+      <h2>Reserve your table</h2>
+      <p><span class="green">● Green = Free</span> &nbsp; <span class="red">● Red = Booked</span> · Select a floor, date
+        and time. Each dining floor has 8 tables. Floor 5 is the Play Station booking.</p>
+      <form id="booking"><label>Your name<input id="name" required></label><label>Date<input id="day" type="date"
+            required></label><label>Time<select id="slot">
+            <option value="09:00">09:00 AM · Morning</option>
+            <option value="10:00">10:00 AM · Morning</option>
+            <option value="12:00">12:00 PM · Afternoon</option>
+            <option value="13:00">01:00 PM · Afternoon</option>
+            <option value="15:00">03:00 PM · Afternoon</option>
+            <option value="16:00">04:00 PM · Afternoon</option>
+            <option value="18:00">06:00 PM · Evening</option>
+            <option value="19:00">07:00 PM · Evening</option>
+            <option value="20:00">08:00 PM · Night</option>
+            <option value="21:00">09:00 PM · Night</option>
+          </select></label><label>Floor<select id="floorNo">
+            <option value="1">Floor 1</option>
+            <option value="2">Floor 2</option>
+            <option value="3">Floor 3</option>
+            <option value="4">Floor 4</option>
+            <option value="5">Floor 5 · PLAY STATION</option>
+          </select></label><label>Guests<input id="guests" type="number" min="1" max="8" value="2"
+            required></label><label>Table / Booking<select id="table"></select></label><button>Confirm booking</button>
+      </form>
+      <div id="tableMap" class="tableMap"></div>
+      <p id="status" role="status"></p>
+    </section>
+    <section id="menu" class="panel">
+      <h2>Authentic Indian Menu</h2>
+      <p>South Indian favourites, North Indian classics and biryani varieties. Tap View 360° on a dish to rotate its 3D
+        preview.</p>
+      <div id="dishViewer" hidden>
+        <h3 id="dishTitle"></h3>
+        <div id="dishScene"></div><button id="dishClose" type="button">Close viewer</button>
+      </div><label>Filter menu<select id="category">
+          <option value="">All categories</option>{% for c in menu|map(attribute="category")|unique %}<option>{{ c }}
+          </option>{% endfor %}
+        </select></label>
+      <div class="menu">{% for item in menu %}<article data-category="{{ item.category }}"><small>{{ item.category
+            }}</small>
+          <h3>{{ item.name }}</h3>
+          <p>₹{{ item.price }}</p><button type="button" class="viewDish" data-model="{{ item.model }}"
+            data-id="{{ item.id }}" data-name="{{ item.name }}">View 360°</button><button class="add"
+            data-id="{{ item.id }}" data-name="{{ item.name }}" data-price="{{ item.price }}">Add to cart</button>
+        </article>{% endfor %}</div>
+      <h3>Cart</h3>
+      <p id="cart">Empty</p><button id="clear">Clear cart</button><label>Order for table<select id="orderTable">{% for n
+          in range(1,33) %}<option value="{{ n }}">Table {{ n }}</option>{% endfor %}</select></label><button
+        id="placeOrder">Place order</button>
+      <p id="orderStatus" role="status"></p>
+    </section>
+    <section id="playstation" class="panel playstation-panel">
+      <div class="playstation-heading">
+        <div>
+          <p class="arcade-kicker">FIFTH FLOOR · KIDS & FAMILY FUN ZONE</p>
+          <h2>🎮 PLAY STATION</h2>
+          <p>Funky neon gaming lounge on a separate fifth floor. Select Floor 5 in the booking form to reserve the Play
+            Station area.</p>
+        </div><span class="neon-badge">LEVEL UP!</span>
+      </div>
+      <div class="arcade-games">
+        <article class="arcade-card">
+          <h3>🎮 Console Gaming</h3>
+          <p>Sports, racing and adventure games.</p>
+        </article>
+        <article class="arcade-card">
+          <h3>🏎️ Racing Games</h3>
+          <p>Car racing and bike racing.</p>
+        </article>
+        <article class="arcade-card">
+          <h3>⚽ Sports Games</h3>
+          <p>Football, cricket and basketball.</p>
+        </article>
+        <article class="arcade-card">
+          <h3>🧠 Family Games</h3>
+          <p>Quiz, puzzle and memory games.</p>
+        </article>
+        <article class="arcade-card">
+          <h3>🥽 VR Experience</h3>
+          <p>Virtual reality adventure experiences.</p>
+        </article>
+        <article class="arcade-card">
+          <h3>🕹️ Retro Arcade</h3>
+          <p>Classic arcade and fun challenge games.</p>
+        </article>
+      </div><button type="button" id="bookPlayStation">Book Play Station · Floor 5</button>
+    </section>
+  </main>
+  <footer id="end">♛ ELITE V26 · Royal Palace Restaurant <a href="#tour">Back to top ↑</a></footer>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="{{ url_for('static',filename='js/main.js') }}"></script>
+</body>
+
+</html>
